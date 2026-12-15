@@ -39,7 +39,20 @@
         opacity: .12;
     }
 
-    /* ---------- Reveal / entrance ---------- */
+    /* ---------- បិទ animation តែ Hero និង Space images ---------- */
+    .hero-in,
+    [data-hero-layer],
+    [data-sec-text],
+    [data-card],
+    .kb-breathe {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+        will-change: auto !important;
+    }
+
+    /* ---------- Reveal Animation ធម្មតា (សម្រាប់ Occasions, Services, Enquiry) ---------- */
     [data-reveal] {
         opacity: 0;
         transform: translate3d(0, 14px, 0);
@@ -51,12 +64,6 @@
     [data-reveal].in { opacity: 1; transform: none; }
 
     @keyframes hero-in { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
-    .hero-in { opacity: 0; animation: hero-in .85s var(--ease-out) forwards; animation-delay: var(--d, 0ms); }
-
-    @keyframes kb { from { transform: scale(1); } to { transform: scale(1.12); } }
-    .kb-breathe { animation: kb 6s ease-in-out infinite alternate; will-change: transform; }
-    .space-sec:not(.vis) .kb-breathe { animation-play-state: paused; }
-
     @keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
     .nudge { animation: nudge 2.2s ease-in-out infinite; }
 
@@ -82,14 +89,11 @@
         display: flex; align-items: center; justify-content: center;
         background: #f4f1ea; color: #0b2a20; font-size: .875rem;
     }
-    
-    /* បានដកចេញនូវ .arrow ទាំងអស់ */
 
-    /* ---------- Space sections ---------- */
+    /* ---------- Space sections (Static) ---------- */
     .space-sec { position: relative; background-color: var(--aura-bg); }
     .space-sec .sec-text-col { position: relative; z-index: 2; }
 
-    /* Photo card — fills the box, minimal crop */
     .space-img {
         --m: 0px;
         position: relative;
@@ -111,10 +115,9 @@
         inset: 0;
         width: 100%;
         height: 100%;
-        object-fit: cover;              /* fills the box */
-        object-position: center;        /* keep subject centred → minimal perceived crop */
+        object-fit: cover;
+        object-position: center;
     }
-    [data-hero-layer], [data-sec-text], [data-card] { will-change: transform, opacity; }
 
     @media (min-width: 1024px) {
         .space-sec { z-index: var(--z, 2); padding: 0; }
@@ -123,11 +126,9 @@
             height: calc(100svh - var(--header-h, 0px) - 2 * var(--m));
         }
         .space-sec .sec-text-col { align-self: center; }
-        .space-sec [data-reveal] { transform: translate3d(var(--sx, 28px), 0, 0); }
-        .space-sec [data-reveal].in { transform: none; }
     }
 
-    /* ---------- HERO ---------- */
+    /* ---------- HERO (Static) ---------- */
     .pe-sticky-hero {
         position: sticky; top: 0; z-index: 1;
         width: 100%; height: 100vh; height: 100svh; min-height: 580px;
@@ -184,10 +185,9 @@
     @media (min-width: 640px) { .form-h { font-size: .875rem; } }
 
     @media (prefers-reduced-motion: reduce) {
-        [data-reveal], .hero-in { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
-        .kb-breathe, .nudge { animation: none !important; transform: none !important; }
+        [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+        .nudge { animation: none !important; }
         .occ img { transition: none !important; }
-        html { scroll-behavior: auto; }
     }
 </style>
 @endpush
@@ -281,40 +281,40 @@
 
         <div id="spacesWrap" class="relative">
 
-            <!-- 1. HERO -->
+            <!-- 1. HERO (រូបភាពនៅស្ងាត់ មិនរីក/រួម) -->
             <section class="pe-sticky-hero">
                 <div class="relative flex-1 min-h-0 w-full overflow-hidden">
-                    <img src="{{ $hero }}" alt="Private events at AURA" fetchpriority="high" draggable="false" class="kb-breathe absolute inset-0 w-full h-full object-cover">
+                    <img src="{{ $hero }}" alt="Private events at AURA" fetchpriority="high" draggable="false" class="absolute inset-0 w-full h-full object-cover">
                     <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/10 to-transparent"></div>
                     <div class="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-[#0c3a2b] via-[#0c3a2b]/70 to-transparent"></div>
 
-                    <div class="relative z-10 h-full flex flex-col justify-end px-6 sm:px-12 lg:px-[4%] pt-28 pb-12 sm:pb-16 lg:pb-20">
-                        <h1 class="hero-in font-serif-editorial hero-title text-white drop-shadow-lg" style="--d:180ms">Private Events</h1>
+                    <div class="relative z-10 h-full flex flex-col justify-end px-6 sm:px-12 lg:px-[4%] pt-24 pb-16 sm:pb-20 lg:pb-24">
+                        <h1 class="font-serif-editorial hero-title text-white drop-shadow-lg">Private Events</h1>
                     </div>
                 </div>
 
                 <div class="pe-hero-band w-full px-6 sm:px-12 lg:px-[4%] pt-4 pb-9 sm:pb-10">
                     <div class="relative z-[1] lg:max-w-[1400px]">
-                        <p class="hero-in font-serif-editorial intro-lead leading-[1.45] text-[#f4f1ea]" style="--d:320ms">
+                        <p class="font-serif-editorial intro-lead leading-[1.45] text-[#f4f1ea]">
                             At AURA, we craft private events that leave a lasting mark on every guest. From cocktail receptions and corporate parties to milestone celebrations to networking events, our indoor &amp; open-air spaces and dedicated events team adapt to every occasion — Discover a night of warm, Khmer-rooted hospitality in the heart of Phnom Penh's CBD.
                         </p>
-                        <p class="hero-in mt-3 text-[13px] sm:text-sm body-copy text-[#dce4df]/80" style="--d:450ms">
+                        <p class="hidden sm:block mt-3 text-[13px] sm:text-sm body-copy text-[#dce4df]/80">
                             Full venue buyouts available. Check out our unique spaces below.
                         </p>
-                        <div class="hero-in mt-5 flex flex-wrap items-center gap-3" style="--d:580ms">
+                        <div class="mt-5 flex flex-wrap items-center gap-3">
                             <a href="#enquire" class="btn btn-cream !py-2.5 !px-6 !text-sm">Enquire</a>
                             <a href="tel:+85592663389" class="btn btn-ghost !py-2.5 !px-6 !text-sm">Call Now</a>
-                            <a href="{{ asset('files/aura-events-brochure.pdf') }}" target="_blank" rel="noopener" class="ml-1 text-white text-sm font-medium border-b border-white/70 pb-0.5 hover:border-white transition">View Brochure</a>
+                            <a href="{{ asset('files/aura-events-brochure.pdf') }}" target="_blank" rel="noopener" class="w-full sm:w-auto sm:ml-1 mt-1 sm:mt-0 inline-block text-white text-sm font-medium border-b border-white/70 pb-0.5 hover:border-white transition">View Brochure</a>
                         </div>
                     </div>
 
-                    <a href="#venue" aria-label="Scroll down" class="hero-in absolute bottom-3.5 left-1/2 -translate-x-1/2 z-10 text-white/80 hover:text-white" style="--d:900ms">
+                    <a href="#venue" aria-label="Scroll down" class="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-10 text-white/80 hover:text-white">
                         <i class="fa-solid fa-chevron-down nudge"></i>
                     </a>
                 </div>
             </section>
 
-            <!-- 2. VENUE SPACES -->
+            <!-- 2. VENUE SPACES (Static) -->
             <div id="spaces">
             @foreach ($spaces as $k => $s)
                 @php $imgLeft = $k % 2 === 0; $n = count($s['images']); @endphp
@@ -337,7 +337,6 @@
                                      @if($j > 0) style="display:none" @endif>
                             @endforeach
                         </div>
-                        {{-- ប៊ូតុងព្រួញ < និង > ត្រូវបានដកចេញនៅទីនេះ --}}
                         @if ($n > 1)
                             <div class="absolute z-10 bottom-5 left-1/2 -translate-x-1/2 flex gap-2.5">
                                 @for ($d = 0; $d < $n; $d++)
@@ -350,11 +349,11 @@
 
                     <div class="sec-text-col flex items-center {{ $imgLeft ? '' : 'lg:order-1' }}">
                         <div data-sec-text class="w-full max-w-2xl px-6 sm:px-12 lg:px-16 xl:px-24 py-12 sm:py-16 mx-auto">
-                            <h2 data-reveal class="font-serif-editorial sec-title text-[#f4f1ea] mb-6">{{ $s['title'] }}</h2>
+                            <h2 class="font-serif-editorial sec-title text-[#f4f1ea] mb-6">{{ $s['title'] }}</h2>
 
                             <div class="flex flex-wrap gap-x-8 gap-y-4 mb-7">
                                 @foreach ($s['chips'] as $c)
-                                    <span data-reveal style="--d:{{ 100 + $loop->index * 70 }}ms" class="inline-flex items-center gap-3">
+                                    <span class="inline-flex items-center gap-3">
                                         <span class="ic"><i class="fa-solid {{ $c[0] }}"></i></span>
                                         <span class="text-xs sm:text-sm tracking-[0.18em] uppercase font-medium text-white">{{ $c[1] }}</span>
                                     </span>
@@ -362,21 +361,21 @@
                             </div>
 
                             @foreach ($s['paras'] as $p)
-                                <p data-reveal style="--d:{{ 250 + $loop->index * 90 }}ms" class="text-base sm:text-[17px] body-copy text-[#dce4df]/90 mb-5">{{ $p }}</p>
+                                <p class="text-base sm:text-[17px] body-copy text-[#dce4df]/90 mb-5">{{ $p }}</p>
                             @endforeach
 
                             @if (!empty($s['highlight']))
-                                <p data-reveal style="--d:380ms" class="text-base sm:text-[17px] body-copy text-white font-medium mb-7">{{ $s['highlight'] }}</p>
+                                <p class="text-base sm:text-[17px] body-copy text-white font-medium mb-7">{{ $s['highlight'] }}</p>
                             @endif
 
                             @if (!empty($s['best']))
-                                <p data-reveal style="--d:380ms" class="text-sm sm:text-base body-copy text-[#dce4df]/90">
+                                <p class="text-sm sm:text-base body-copy text-[#dce4df]/90">
                                     <span class="text-white text-xs tracking-[0.2em] uppercase font-semibold mr-2">Best for</span>{{ $s['best'] }}
                                 </p>
                             @endif
 
                             @if (!empty($s['cta']))
-                                <div data-reveal style="--d:480ms">
+                                <div>
                                     <a href="#enquire" class="btn btn-cream mt-3 !px-8 !py-3.5">{{ $s['cta'] }}</a>
                                 </div>
                             @endif
@@ -387,9 +386,9 @@
             </div>
         </div>
 
-        <!-- 3. OCCASIONS -->
+        <!-- 3. OCCASIONS (Animation ធម្មតា) -->
         <section class="relative py-16 sm:py-24 overflow-hidden">
-            <div data-fade-out class="text-center mb-10 sm:mb-14">
+            <div class="text-center mb-10 sm:mb-14">
                 <p data-reveal class="text-xs sm:text-sm tracking-[0.3em] uppercase text-[#dce4df]/90">Occasions</p>
                 <h2 data-reveal style="--d:100ms" class="font-serif-editorial sec-title text-[#f4f1ea] mt-4">Whatever the occasion</h2>
                 <div data-reveal="line" style="--d:250ms" class="w-12 h-[1.5px] bg-[#3b7a62] mx-auto mt-6"></div>
@@ -415,10 +414,10 @@
             </div>
         </section>
 
-        <!-- 4. EVENT SERVICES -->
+        <!-- 4. EVENT SERVICES (Animation ធម្មតា) -->
         <section class="relative px-6 sm:px-12 py-16 sm:py-24">
             <div class="max-w-6xl mx-auto">
-                <div data-fade-out class="text-center mb-12 sm:mb-16">
+                <div class="text-center mb-12 sm:mb-16">
                     <p data-reveal class="text-xs sm:text-sm tracking-[0.3em] uppercase text-[#dce4df]/90">Event Services</p>
                     <h2 data-reveal style="--d:100ms" class="font-serif-editorial sec-title text-[#f4f1ea] mt-4">Well-equipped to host<br class="hidden sm:block"> different event types</h2>
                     <p data-reveal style="--d:200ms" class="mt-5 text-base sm:text-lg body-copy text-[#dce4df]/90 max-w-2xl mx-auto">
@@ -439,7 +438,7 @@
         </section>
     </div>
 
-    <!-- 5. ENQUIRY FORM -->
+    <!-- 5. ENQUIRY FORM (Animation ធម្មតា) -->
     <section id="enquire" class="aura-cream-pattern px-6 sm:px-12 py-16 sm:py-24 scroll-mt-20">
         <svg class="hidden md:block top-8 right-8 lg:right-16 w-28 lg:w-40 rotate-[28deg]" viewBox="0 0 100 100" aria-hidden="true">
             <path d="M50 96C20 86 4 56 14 30 24 8 44 8 50 22 56 8 76 8 86 30c10 26-6 56-36 66Z" fill="#93b5a0"/>
@@ -449,7 +448,7 @@
         </svg>
 
         <div class="cream-inner max-w-6xl mx-auto">
-            <div data-fade-out class="text-center">
+            <div class="text-center">
                 <p data-reveal class="text-xs sm:text-sm tracking-[0.3em] uppercase text-[#55605a]">Event Enquiries</p>
                 <h2 data-reveal style="--d:100ms" class="font-serif-editorial sec-title text-[#10231e] mt-3">Plan your event at AURA</h2>
             </div>
@@ -502,7 +501,7 @@
                 </div>
             </form>
 
-            <p class="mt-12 text-center text-sm body-copy text-[#4d5a54]">
+            <p data-reveal style="--d:300ms" class="mt-12 text-center text-sm body-copy text-[#4d5a54]">
                 Or call us directly via
                 <a href="tel:+85592663389" class="border-b border-[#4d5a54]/50 hover:border-[#0b3b2d]">+855 92 663 389</a>
                 &middot;
@@ -538,35 +537,12 @@ function auraEnquiry(e) {
 (function () {
     'use strict';
     var $ = function (sel) { return [].slice.call(document.querySelectorAll(sel)); };
-    var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
     var root = document.documentElement;
 
     var dateEl = document.getElementById('f-date');
     if (dateEl) dateEl.min = new Date().toISOString().slice(0, 10);
 
-    var HH = 0, vh = innerHeight || 800, wide = innerWidth >= 1024;
-    function fitLead() {
-        var el = document.querySelector('.intro-lead');
-        if (!el) return;
-        el.style.width = ''; el.style.textAlignLast = '';
-        if (innerWidth < 1024) return;
-        var B = el.clientWidth;
-        function lines(w) {
-            el.style.width = w + 'px';
-            var lh = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.5;
-            return Math.round(el.scrollHeight / lh);
-        }
-        if (!B || lines(B) > 3) { el.style.width = ''; return; }
-        var lo = B * 0.3, hi = B;
-        for (var k = 0; k < 14; k++) {
-            var mid = (lo + hi) / 2;
-            if (lines(mid) <= 3) hi = mid; else lo = mid;
-        }
-        el.style.width = Math.min(B, hi * 1.015).toFixed(1) + 'px';
-        el.style.textAlignLast = 'justify';
-    }
-
+    var HH = 0;
     function measure() {
         var h = 0;
         $('header, header *, nav').forEach(function (el) {
@@ -575,34 +551,28 @@ function auraEnquiry(e) {
             var r = el.getBoundingClientRect();
             if (r.top <= 1 && r.height < innerHeight / 2 && r.width > innerWidth * 0.8) h = Math.max(h, Math.round(r.bottom));
         });
-        HH = h; vh = innerHeight || 800; wide = innerWidth >= 1024;
+        HH = h;
         root.style.setProperty('--header-h', h + 'px');
-        fitLead();
-        schedule();
     }
 
+    /* ---------- Reveal Animation ធម្មតា (សម្រាប់ Occasions, Services, Enquiry) ---------- */
     var reveals = $('[data-reveal]');
-    if ('IntersectionObserver' in window && !reduced) {
+    if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (es) {
-            es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+            es.forEach(function (en) {
+                if (en.isIntersecting) {
+                    en.target.classList.add('in');
+                    io.unobserve(en.target);
+                }
+            });
         }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
         reveals.forEach(function (el) { io.observe(el); });
     } else {
         reveals.forEach(function (el) { el.classList.add('in'); });
     }
 
-    var spaceEls = $('[data-space]');
-    if ('IntersectionObserver' in window) {
-        var vio = new IntersectionObserver(function (es) {
-            es.forEach(function (en) { en.target.classList.toggle('vis', en.isIntersecting); });
-        }, { rootMargin: '10% 0px' });
-        spaceEls.forEach(function (el) { vio.observe(el); });
-    } else {
-        spaceEls.forEach(function (el) { el.classList.add('vis'); });
-    }
-
     var lenis = null;
-    if (!reduced && window.Lenis) {
+    if (window.Lenis) {
         lenis = new Lenis({
             duration: 1.15,
             easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
@@ -619,60 +589,16 @@ function auraEnquiry(e) {
     }
 
     var enquireEl  = document.getElementById('enquire'), hdrSolid = false;
-    var fades  = $('[data-fade-out]');
-    var cards  = $('[data-card]');
-    var EASE = 0.12, rafPending = false;
-
-    function ease(el, key, target, k, eps) {
-        var v = el[key];
-        if (v === undefined) { el[key] = target; return false; }
-        var d = target - v;
-        if (Math.abs(d) > eps) { el[key] = v + d * k; return true; }
-        el[key] = target; return false;
+    function checkHeader() {
+        if (!enquireEl) return;
+        var solid = enquireEl.getBoundingClientRect().top <= HH + 1;
+        if (solid !== hdrSolid) { hdrSolid = solid; root.classList.toggle('hdr-solid', solid); }
     }
-    function readRects(list) { for (var i = 0; i < list.length; i++) list[i]._r = list[i].getBoundingClientRect(); }
-
-    function frame() {
-        rafPending = false;
-        if (document.hidden || reduced) return;
-        var i, el, r, moving = false;
-
-        readRects(fades); readRects(cards);
-
-        if (enquireEl) {
-            var solid = enquireEl.getBoundingClientRect().top <= HH + 1;
-            if (solid !== hdrSolid) { hdrSolid = solid; root.classList.toggle('hdr-solid', solid); }
-        }
-
-        for (i = 0; i < fades.length; i++) {
-            el = fades[i]; r = el._r;
-            if (r.bottom < -80 || r.top > vh) continue;
-            var tgt = clamp((r.top + r.height / 2) / (vh * 0.4), 0, 1);
-            if (ease(el, '_o', tgt, EASE, 0.001)) moving = true;
-            if (el._o > 0.995) { el.style.opacity = ''; el.style.transform = ''; }
-            else { el.style.opacity = el._o.toFixed(3); el.style.transform = 'translate3d(0,' + ((el._o - 1) * 32).toFixed(1) + 'px,0)'; }
-        }
-
-        for (i = 0; i < cards.length; i++) {
-            el = cards[i]; r = el._r;
-            if (r.bottom < -120 || r.top > vh + 200) continue;
-            var ei = 1 - Math.pow(1 - clamp((vh - r.top) / (vh * 0.65), 0, 1), 3);
-            if (ease(el, '_e', ei, 0.14, 0.001)) moving = true;
-            var inv = 1 - clamp(el._e, 0, 1);
-            var side = parseFloat(el.getAttribute('data-side')) || 1;
-            el.style.transform = 'translate3d(' + (wide ? side * inv * 80 : 0).toFixed(1) + 'px,' + (inv * 44).toFixed(1) + 'px,0) scale(' + (0.92 + 0.08 * clamp(el._e, 0, 1)).toFixed(4) + ')';
-            el.style.opacity = clamp(0.25 + ei * 0.75, 0, 1).toFixed(3);
-        }
-
-        if (moving) schedule();
-    }
-    function schedule() { if (!rafPending) { rafPending = true; requestAnimationFrame(frame); } }
-
+    addEventListener('scroll', checkHeader, { passive: true });
     addEventListener('resize', measure, { passive: true });
     addEventListener('load', measure);
-    addEventListener('scroll', schedule, { passive: true });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
     measure();
+    checkHeader();
 
     var marqueeStep = null;
     var box = document.getElementById('marqueeContainer');
@@ -714,7 +640,7 @@ function auraEnquiry(e) {
         box.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
         marqueeStep = function (dt) {
-            if (document.hidden || reduced || !inView || dragging || hovered || loopW <= 0) return;
+            if (document.hidden || !inView || dragging || hovered || loopW <= 0) return;
             pos -= SPEED * dt; norm(); apply();
         };
     }

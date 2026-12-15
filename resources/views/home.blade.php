@@ -80,13 +80,12 @@
     }
 
     .aura-link {
-        display: inline-block; margin-top: 1.5rem; padding: .25rem 0;
-        font-size: .95rem; font-weight: 500; letter-spacing: .02em;
-        color: rgba(244,241,234,.85); border-bottom: 1px solid rgba(244,241,234,.45);
-        transition: color .2s ease, border-color .2s ease;
+        display: inline-block; margin-top: 1.25rem; padding: .25rem 0;
+        font-size: .9rem; font-weight: 500; letter-spacing: .04em;
+        color: rgba(244,241,234,.9); border-bottom: 1px solid rgba(244,241,234,.45);
+        transition: color .25s ease, border-color .25s ease;
     }
     .aura-link:hover { color: #fff; border-color: #fff; }
-    @media (min-width: 640px) { .aura-link { font-size: 1.05rem; } }
 
     /* Gallery strip */
     .aura-marquee-scroller { overflow: hidden; cursor: grab; touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; }
@@ -108,8 +107,7 @@
     @media (min-width: 640px)  { .celebrate-full { margin-bottom: 40px; } }
     @media (min-width: 1280px) { .celebrate-full { margin-bottom: 48px; } }
 
-    /* "Celebrate at AURA" title: same space above and below.
-       Above = card margin (24/40/48px) + 8px, so bottom padding matches that total. */
+    /* "Celebrate at AURA" title: same space above and below. */
     .cel-head-wrap { padding-top: 8px; padding-bottom: 32px; }
     @media (min-width: 640px)  { .cel-head-wrap { padding-bottom: 48px; } }
     @media (min-width: 1280px) { .cel-head-wrap { padding-bottom: 56px; } }
@@ -119,8 +117,8 @@
        Info card, then the CTA, slide UP over the image.
        ===================================================== */
     .aura-location-section {
-        --loc-tuck: 1rem;                                              /* how far the image slides UNDER the header */
-        --loc-h: calc((100dvh - var(--header-h, 80px) + var(--loc-tuck)) * 0.9); /* 0.9 = image 10% shorter */
+        --loc-tuck: 1rem;
+        --loc-h: calc((100dvh - var(--header-h, 80px) + var(--loc-tuck)) * 0.9);
         position: relative;
         display: block;
         width: 100%;
@@ -130,13 +128,11 @@
         isolation: isolate;
         background: #0b2a20;
     }
-    /* Room that the footer is pulled up over. A real box (not padding), so the sticky image
-       stays pinned below the header while the CTA and footer slide over it. */
     .aura-location-section::after { content: ""; display: block; height: var(--footer-h, 0px); }
 
     .aura-location-image-sticky {
         position: sticky;
-        top: calc(var(--header-h, 80px) - var(--loc-tuck));   /* tucks a little under the header */
+        top: calc(var(--header-h, 80px) - var(--loc-tuck));
         z-index: 1;
         width: 100%;
         height: var(--loc-h);
@@ -146,14 +142,12 @@
         backface-visibility: hidden;
     }
 
-    /* Photo: static (no zoom / no motion), only slightly softened */
     .aura-location-bg {
         position: absolute; inset: 0; z-index: 0; display: block;
         width: 100%; height: 100%;
         object-fit: cover; object-position: center 20%;
     }
 
-    /* Overlay: light, clean wash. Slightly deeper at top-left and bottom-right only */
     .aura-location-overlay {
         position: absolute; inset: 0; z-index: 1; pointer-events: none;
         background:
@@ -163,13 +157,11 @@
             linear-gradient(180deg, rgba(31,107,79,.10) 0%, rgba(31,107,79,.06) 100%);
     }
 
-    /* Info area: pulled UP over the image. Card starts peeking at the bottom of the first
-       screen, then scrolls up over the image like normal content (NOT pinned). */
     .aura-location-content {
         position: relative; z-index: 2;
         width: 100%; max-width: 1800px; margin: 0 auto;
         margin-top: calc(-1 * var(--loc-h));
-        padding: calc(var(--loc-h) - var(--loc-tuck) - 6rem) clamp(.75rem, 2vw, 2.5rem) 1.5rem;
+        padding: calc(var(--loc-h) - var(--loc-tuck) - 6rem) clamp(.75rem, 2vw, 2.5rem) clamp(.75rem, 2vw, 2.5rem);
         display: flex; flex-direction: column; align-items: center;
         background: transparent;
     }
@@ -177,13 +169,11 @@
         width: 100%; position: relative; z-index: 3;
         box-shadow: 0 10px 30px rgba(0,0,0,.22);
     }
-    /* Card rises up from below with a longer travel than normal reveals */
     .aura-home.rv-ready .aura-location-info-card[data-rv]:not(.is-in) {
         opacity: 0; transform: translate3d(0, 70px, 0) scale(.98);
     }
     .aura-home.rv-ready .aura-location-info-card[data-rv] { transition-duration: 1.1s; }
 
-    /* CTA: slides up over the image, then butts directly against the footer */
     .aura-footer-cta {
         position: relative; z-index: 5;
         width: 100%; margin: 0; border-radius: 0;
@@ -206,14 +196,7 @@
         mix-blend-mode: soft-light; opacity: .16; pointer-events: none; z-index: 0;
     }
     .aura-footer-cta > * { position: relative; z-index: 1; }
-    .aura-footer-cta h2 {
-        font-size: clamp(1.7rem, 3vw, 2.4rem);
-        line-height: 1.15; margin: 0;
-    }
-    .aura-footer-cta a {
-        min-height: 48px; padding: .8rem 1.55rem;
-        font-size: .98rem; line-height: 1.25;
-    }
+    .aura-footer-cta h2 { margin: 0; }
 
     .cta-grid {
         display: grid; grid-template-columns: 1fr 1fr; gap: .85rem;
@@ -223,14 +206,11 @@
     @media (min-width: 640px) {
         .cta-grid { display: flex; flex-direction: row; justify-content: center; align-items: center; max-width: none; width: auto; gap: 1rem; }
         .cta-grid > .cta-main { grid-column: auto; }
-        .aura-footer-cta a { min-height: 50px; padding: .85rem 1.8rem; }
     }
     @media (max-width: 639px) {
-        /* Phone: photo fills the screen, info card sits on its lower half */
         .aura-location-section { --loc-tuck: .75rem; --loc-h: calc(100dvh - var(--header-h, 70px) + var(--loc-tuck)); }
-        .aura-location-content { min-height: var(--loc-h); justify-content: flex-end; padding: 6rem 1rem 1.5rem; }
+        .aura-location-content { min-height: var(--loc-h); justify-content: flex-end; padding: 6rem 1rem 1rem; }
         .aura-location-info-card { padding: 1.25rem; gap: 1.25rem; }
-        /* Logo and both ratings stay on one row */
         .aura-location-info-card .loc-rating { flex-wrap: nowrap; column-gap: .75rem; }
         .aura-location-info-card .loc-badge { width: 64px; }
         .aura-location-info-card .loc-scores { flex-wrap: nowrap; column-gap: .875rem; min-width: 0; white-space: nowrap; }
@@ -240,42 +220,23 @@
         .aura-location-info-card .loc-details > [data-rv] { border-top: 0; padding-top: 0; }
         .aura-location-info-card .loc-details p { margin-top: .25rem; }
         .aura-footer-cta { min-height: 0; padding: 1.75rem 1rem; }
-        .aura-footer-cta h2 { font-size: clamp(1.7rem, 7vw, 2.05rem); }
-        .aura-footer-cta a { min-height: 46px; padding: .72rem .9rem; font-size: .92rem; }
         .cta-grid { max-width: 22rem; margin-top: 1.2rem; gap: .7rem; }
     }
-    /* Smaller headings on tablet and desktop */
-    @media (min-width: 640px) {
-        .aura-home .hero-title { font-size: clamp(2.5rem, 4vw, 3.5rem); }
-        .aura-home .feat-title { font-size: clamp(2rem, 3.2vw, 2.75rem); }
-        .aura-home .feat-text { font-size: 1rem; }
-        .aura-home .lunch-title { font-size: clamp(2.25rem, 3.6vw, 3rem); }
-        .aura-home .lunch-text { font-size: 1.1rem; }
-        .aura-home .cel-heading { font-size: clamp(2rem, 3.2vw, 2.75rem); }
-    }
 
-    /* Celebrate slider on tablet and desktop: smaller text, sitting lower */
+    /* Celebrate slider spacing */
     @media (min-width: 640px) {
         .celebrate-full .cel-body { padding-bottom: 3.5rem; }
-        .celebrate-full .cel-title { margin-top: .75rem; font-size: clamp(1.75rem, 2.5vw, 2.4rem); line-height: 1.2; }
-        .celebrate-full .cel-text { margin-top: .75rem; font-size: .95rem; }
+        .celebrate-full .cel-title { margin-top: .75rem; }
+        .celebrate-full .cel-text { margin-top: .75rem; }
         .celebrate-full .cel-actions { margin-top: 1.5rem; gap: 1rem; }
-        .celebrate-full .cel-actions a { padding: .7rem 1.5rem; font-size: .875rem; }
     }
-
-    /* Celebrate slider on phone: white pill first, underlined link beside it */
     @media (max-width: 639px) {
         .celebrate-full .cel-body { padding: 10rem 1.5rem 3.25rem; }
         .celebrate-full .cel-body p:first-child { font-size: 10px; }
-        .celebrate-full .cel-title { margin-top: .5rem; font-size: clamp(1.35rem, 6.2vw, 1.6rem); line-height: 1.22; }
-        .celebrate-full .cel-text { margin-top: .6rem; font-size: .8rem; line-height: 1.55; }
+        .celebrate-full .cel-title { margin-top: .5rem; }
+        .celebrate-full .cel-text { margin-top: .6rem; line-height: 1.55; }
         .celebrate-full .cel-actions { flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 1rem; margin-top: 1.1rem; }
-        .celebrate-full .cel-actions a { white-space: nowrap; font-size: clamp(.72rem, 3.3vw, .82rem); letter-spacing: 0; }
-        .celebrate-full .cel-main { order: 1; padding: .7rem 1.1rem; background: #f4fff9; border-color: #f4fff9; color: #0f261e; }
-        .celebrate-full .cel-link {
-            order: 2; padding: .5rem 0; border-radius: 0; background: transparent !important; color: #fff !important;
-            border-bottom: 1px solid rgba(255,255,255,.5) !important; box-shadow: none; font-weight: 600;
-        }
+        .celebrate-full .cel-actions a { white-space: nowrap; }
     }
     @media (max-height: 700px) and (min-width: 640px) {
         .aura-footer-cta { padding-top: 1.25rem; padding-bottom: 1.25rem; }
@@ -300,43 +261,194 @@
         body footer .flex { justify-content: center; }
     }
 
-   /* Hero buttons: ថ្លាតិចៗ, hover ចេញពណ៌ green / pink, មិនរំកិល */
-/* Hero buttons: ទំហំតូចជាងមុន */
-.stick-hero .aura-btn {
-    padding: .5rem 1.25rem !important;
-    font-size: .875rem !important;
-    line-height: 1.25rem !important;
-}
-
-/* ទូរស័ព្ទ */
-@media (max-width: 639px) {
-    .stick-hero .aura-btn {
-        flex: 0 1 9rem !important;   /* កុំឱ្យលាតពេញអេក្រង់ */
-        padding: .5rem .75rem !important;
-        font-size: .8rem !important;
+    /* =====================================================
+       TYPOGRAPHY SCALE  (one place to tune every size)
+       Page title > Section title > Card title > Body > Small
+       ===================================================== */
+    .aura-home .hero-title {
+        font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+        font-weight: 500; letter-spacing: .02em; line-height: 1.15;
     }
-}
+    .stick-hero p.hero-in {
+        font-size: clamp(.95rem, 1.4vw, 1.2rem);
+        letter-spacing: .03em; line-height: 1.5;
+    }
 
-/* ពណ៌ធម្មតា */
-.stick-hero .aura-btn--green {
-    background-color: rgb(26 36 33 / .40) !important;
-}
-}
-.stick-hero .aura-btn--pink {
-    background-color: rgb(244 241 234 / .85) !important;
-}
+    /* Section titles: all the same size */
+    .aura-home .feat-title,
+    .aura-home .lunch-title,
+    .aura-home .cel-heading,
+    .aura-footer-cta h2 {
+        font-size: clamp(1.75rem, 3vw, 2.4rem);
+        font-weight: 500; letter-spacing: .015em; line-height: 1.2;
+    }
 
-/* ពណ៌ពេល hover */
-.stick-hero .aura-btn--green:hover {
-    background-color: color-mix(in srgb, var(--aura-green) 85%, transparent) !important;
-    border-color: var(--aura-green) !important;
-    color: #fff !important;
-}
-.stick-hero .aura-btn--pink:hover {
-    background-color: color-mix(in srgb, var(--aura-pink) 85%, transparent) !important;
-    border-color: var(--aura-pink) !important;
-    color: #fff !important;
-}
+    /* Intro block */
+    .aura-home .intro-title {
+        font-size: clamp(.85rem, 1.25vw, 1.05rem);
+        letter-spacing: .18em; line-height: 1.8;
+    }
+    .aura-home .intro-text {
+        font-size: clamp(.95rem, 1.05vw, 1.05rem);
+        line-height: 1.85;
+    }
+
+    /* Body text on photos */
+    .aura-home .feat-text,
+    .aura-home .lunch-text {
+        font-size: clamp(.95rem, 1.1vw, 1.05rem);
+        line-height: 1.75; letter-spacing: .01em;
+    }
+
+    /* Celebrate slider */
+    .celebrate-full .cel-title { font-size: clamp(1.5rem, 2.6vw, 2.25rem); line-height: 1.2; }
+    .celebrate-full .cel-text  { font-size: clamp(.9rem, 1vw, 1rem); }
+
+    /* =====================================================
+       PREMIUM BUTTONS: one consistent style everywhere
+       ===================================================== */
+    .aura-home a.aura-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+        min-height: 0 !important;
+        min-width: 0 !important;
+        padding: .7rem 1.7rem !important;
+        font-size: .85rem !important;
+        font-weight: 500 !important;
+        letter-spacing: .06em !important;
+        line-height: 1.2 !important;
+        border-radius: 9999px;
+        transform: none !important;
+        box-shadow: none !important;
+        transition: background-color .3s ease, border-color .3s ease, color .3s ease !important;
+    }
+    @media (max-width: 639px) {
+        .stick-hero a.aura-btn { flex: 0 1 10rem !important; padding: .7rem 1rem !important; font-size: .8rem !important; }
+        .aura-footer-cta a.aura-btn { padding: .7rem 1rem !important; font-size: .82rem !important; }
+    }
+
+    /* Make sure taps always reach the buttons (phone) */
+    .stick-hero a.aura-btn {
+        position: relative; z-index: 30;
+        pointer-events: auto;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        cursor: pointer;
+    }
+
+    /* Glass outline: View Menus, WhatsApp, Telegram, Celebrate secondary */
+    .aura-home .aura-btn--green {
+        background-color: rgb(15 38 30 / .35) !important;
+        border: 1px solid rgb(255 255 255 / .5) !important;
+        color: #fff !important;
+        -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    }
+    .aura-home .aura-btn--green:hover {
+        background-color: color-mix(in srgb, var(--aura-green) 92%, transparent) !important;
+        border-color: var(--aura-green) !important;
+        color: #fff !important;
+    }
+
+    /* Solid light: Book a Table, Celebrate primary */
+    .aura-home .aura-btn--pink {
+        background-color: rgb(244 241 234 / .94) !important;
+        border: 1px solid transparent !important;
+        color: #14241e !important;
+    }
+    .aura-home .aura-btn--pink:hover {
+        background-color: var(--aura-pink) !important;
+        border-color: var(--aura-pink) !important;
+        color: #fff !important;
+    }
+
+    /* Celebrate on phone: pill first, underlined link beside it */
+    @media (max-width: 639px) {
+        .aura-home .celebrate-full .cel-main { order: 1; }
+        .aura-home .celebrate-full .cel-link {
+            order: 2; padding: .5rem 0 !important; border-radius: 0 !important;
+            background: transparent !important; color: #fff !important;
+            border: 0 !important; border-bottom: 1px solid rgba(255,255,255,.5) !important;
+            -webkit-backdrop-filter: none; backdrop-filter: none;
+        }
+        .aura-home .celebrate-full .cel-link:hover {
+            background: transparent !important; color: #fff !important;
+            border-bottom-color: #fff !important;
+        }
+    }
+
+    /* Our Story button: pink on hover, no animation */
+    .aura-home .intro-link {
+        transition: none !important;
+        transform: none !important;
+    }
+    .aura-home .intro-link:hover,
+    .aura-home .intro-link:focus-visible {
+        background-color: var(--aura-pink);
+        border-color: var(--aura-pink);
+        color: #fff;
+    }
+
+    /* =====================================================
+       PHONE: intro text + gallery fit in ONE screen (no extra scrolling)
+       The gallery photos take whatever height is left under the text.
+       ===================================================== */
+    @media (max-width: 639px) {
+        .intro-screen {
+            display: flex; flex-direction: column;
+            min-height: 100vh;
+            min-height: 100svh;
+        }
+        /* top padding clears the fixed header */
+        .intro-screen > .intro-section {
+            flex: none;
+            padding: calc(var(--header-h, 64px) + .75rem) 1.25rem .5rem;
+        }
+        .intro-section .intro-title { font-size: .78rem; letter-spacing: .14em; line-height: 1.6; }
+        .intro-section [data-rv="line"] { margin: .75rem 0; }
+        .intro-section p.intro-text { font-size: .9rem; line-height: 1.6; margin-top: .6rem; }
+        .intro-section a { margin-top: 1rem; padding: .55rem 1.4rem; font-size: .85rem; }
+
+        .intro-screen > .gallery-section {
+            flex: 1 1 auto; min-height: 170px;
+            display: flex; flex-direction: column;
+            padding-top: .5rem; padding-bottom: .75rem;
+        }
+        .gallery-section > [data-rv] { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+        .gallery-section #auraMarquee { flex: 1 1 0; min-height: 0; }
+        .gallery-section .aura-marquee-track,
+        .gallery-section .aura-marquee-track > div { height: 100%; }
+        .gallery-section .aura-marquee-track .tile { height: 100% !important; }
+    }
+
+    /* =====================================================
+       CTA "Plan Your AURA Experience": slightly bigger
+       (kept last so it overrides the earlier CTA rules)
+       ===================================================== */
+    .aura-footer-cta {
+        padding: clamp(2rem, 5vh, 3.25rem) 1.25rem;
+    }
+    .aura-footer-cta h2 {
+        font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+    }
+    .cta-grid {
+        margin-top: 1.4rem;
+        gap: 1rem;
+    }
+    .aura-home .aura-footer-cta a.aura-btn {
+        padding: .8rem 2rem !important;
+        font-size: .92rem !important;
+    }
+    @media (max-width: 639px) {
+        .aura-footer-cta { padding: 2.25rem 1rem; }
+        .aura-footer-cta h2 { font-size: 1.85rem; }
+        .cta-grid { margin-top: 1.3rem; gap: .75rem; }
+        .aura-home .aura-footer-cta a.aura-btn {
+            padding: .75rem 1rem !important;
+            font-size: .86rem !important;
+        }
+    }
+    @media (max-height: 700px) and (min-width: 640px) {
+        .aura-footer-cta { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    }
 
     @media (prefers-reduced-motion: reduce) {
         .aura-btn { transition: none !important; }
@@ -430,25 +542,23 @@
             <div class="flex flex-col items-center">
 
                 <div data-hero-layer data-speed="0.35" data-fade="0.10">
-                    <h1 class="hero-title hero-in font-serif-editorial text-[2.6rem] sm:text-6xl lg:text-7xl font-medium tracking-wide text-white drop-shadow-md leading-tight" style="--d:200ms">
+                    <h1 class="hero-title hero-in font-serif-editorial text-white drop-shadow-md" style="--d:200ms">
                         Welcome to AURA
                     </h1>
                 </div>
 
                 <div data-hero-layer data-speed="0.22" data-fade="0.18">
-                    <p class="hero-in mt-3 sm:mt-4 text-base sm:text-xl lg:text-2xl text-[#f4f1ea]/95 font-normal tracking-wide drop-shadow" style="--d:450ms">
+                    <p class="hero-in mt-3 sm:mt-4 text-[#f4f1ea]/95 font-normal drop-shadow" style="--d:450ms">
                         Mekong Modern Rooftop Dining in Phnom Penh
                     </p>
                 </div>
 
                 <div data-hero-layer data-speed="0.10" data-fade="0.26" class="hidden sm:flex w-full justify-center">
                     <div class="hero-in mt-7 w-full flex flex-row items-stretch justify-center gap-3 sm:gap-4" style="--d:700ms">
-                        <a href="{{ route('menu') }}"
-                           class="aura-btn aura-btn--green flex-none px-7 py-3 rounded-full bg-[#1a2421]/80 text-white border border-white/25 text-center text-sm sm:text-base font-medium tracking-wide shadow-md">
+                        <a href="{{ route('menu') }}" class="aura-btn aura-btn--green flex-none text-center">
                             View Menus
                         </a>
-                        <a href="{{ route('reservation') }}"
-                           class="aura-btn aura-btn--pink flex-none px-7 py-3 rounded-full bg-[#f4f1ea] text-[#14241e] text-center text-sm sm:text-base font-semibold tracking-wide shadow-md">
+                        <a href="{{ route('reservation') }}" class="aura-btn aura-btn--pink flex-none text-center">
                             Book a Table
                         </a>
                     </div>
@@ -457,28 +567,31 @@
             </div>
         </div>
 
-        <div class="sm:hidden absolute inset-x-0 bottom-6 z-20 px-5">
-            <div class="hero-in flex flex-row items-stretch justify-center gap-3" style="--d:700ms">
-                <a href="{{ route('menu') }}"
-                   class="aura-btn aura-btn--green flex-1 px-4 py-3 rounded-full bg-[#1a2421]/80 text-white border border-white/25 text-center text-sm font-medium tracking-wide shadow-md">
-                    View Menus
-                </a>
-                <a href="{{ route('reservation') }}"
-                   class="aura-btn aura-btn--pink flex-1 px-4 py-3 rounded-full bg-[#f4f1ea] text-[#14241e] text-center text-sm font-semibold tracking-wide shadow-md">
-                    Book a Table
-                </a>
+        <div class="sm:hidden absolute inset-x-0 bottom-6 z-30 px-5">
+            <div data-hero-layer data-speed="0.10" data-fade="0.26">
+                <div class="hero-in flex flex-row items-stretch justify-center gap-3" style="--d:700ms">
+                    <a href="{{ route('menu') }}" class="aura-btn aura-btn--green flex-1 text-center">
+                        View Menus
+                    </a>
+                    <a href="{{ route('reservation') }}" class="aura-btn aura-btn--pink flex-1 text-center">
+                        Book a Table
+                    </a>
+                </div>
             </div>
         </div>
     </section>
 
     <div class="aura-content-layer relative">
 
+        <!-- 2 + 3. INTRO + GALLERY (fit in one phone screen) -->
+        <div class="intro-screen">
+
         <!-- 2. EDITORIAL INTRO -->
-        <section class="py-14 sm:py-24 px-5 sm:px-8 text-center">
+        <section class="intro-section py-14 sm:py-24 px-5 sm:px-8 text-center">
             <div class="max-w-4xl mx-auto flex flex-col items-center">
 
                 <div class="fx-mask">
-                    <h2 data-rv="soft" data-o="0" class="text-[15px] sm:text-xl md:text-2xl font-semibold tracking-[0.12em] sm:tracking-[0.18em] uppercase text-[#f4f1ea] leading-relaxed">
+                    <h2 data-rv="soft" data-o="0" class="intro-title font-semibold uppercase text-[#f4f1ea]">
                         DISCOVER THE WORLD OF MEKONG MODERN DINING.
                         <span class="block mt-1">KHMER-ROOTED, WORLD-OPEN.</span>
                     </h2>
@@ -486,17 +599,17 @@
 
                 <div data-rv="line" data-o="1" class="w-12 h-[1.5px] bg-[#3b7a62] my-5"></div>
 
-                <p data-rv="soft" data-o="2" class="text-[15px] sm:text-lg text-[#dce4df]/90 leading-relaxed max-w-3xl">
+                <p data-rv="soft" data-o="2" class="intro-text text-[#dce4df]/90 max-w-3xl">
                     Made for discerning explorers, AURA is where Cambodia's culinary heritage meets a modern twist. Khmer classics, signature steaks from the charcoal grill and craft cocktails with a local touch, served by a charming team in a warm, contemporary rooftop lounge in the heart of Phnom Penh.
                 </p>
 
-                <p data-rv="soft" data-o="3" class="mt-4 text-[15px] sm:text-lg text-[#dce4df]/90 leading-relaxed max-w-3xl">
+                <p data-rv="soft" data-o="3" class="intro-text mt-4 text-[#dce4df]/90 max-w-3xl">
                     Perfect for tasteful explorers to discover quality Cambodian culinary heritage with a modern twist and a contemporary rooftop atmosphere in Phnom Penh.
                 </p>
 
                 <div data-rv="soft" data-o="4">
                     <a href="/our-story"
-                       class="mt-7 inline-flex items-center gap-2 px-7 py-3 rounded-full border border-white/30 hover:border-white/60 bg-white/5 hover:bg-white/10 text-sm sm:text-base text-[#f4f1ea] tracking-wide transition-all duration-300 hover:gap-3 hover:-translate-y-0.5 active:scale-95">
+                       class="intro-link mt-7 inline-flex items-center gap-2 px-7 py-3 rounded-full border border-white/30 bg-white/5 text-sm text-[#f4f1ea] tracking-wide">
                         <span>Our Story</span>
                         <span aria-hidden="true">→</span>
                     </a>
@@ -517,7 +630,7 @@
                 ['src' => $r2.'/Hero/3.webp', 'alt' => 'Signature Grilled Steak'],
             ];
         @endphp
-        <section class="pb-10 pt-4 px-1.5 sm:px-2">
+        <section class="gallery-section pb-10 pt-4 px-1.5 sm:px-2">
             <div data-rv="soft" data-o="0">
                 <div id="auraMarquee" data-marquee data-moved="0" class="aura-marquee aura-marquee-scroller relative w-full">
                     <div class="aura-marquee-track">
@@ -535,6 +648,8 @@
                 </div>
             </div>
         </section>
+
+        </div><!-- /.intro-screen -->
 
         <!-- 4. FEATURED ROTATOR -->
         @php
@@ -616,11 +731,11 @@
                             <div style="grid-area: 1 / 1;" class="transition-all duration-700 ease-out"
                                  :class="i === {{ $k }} ? 'opacity-100 translate-y-0 delay-300' : 'opacity-0 translate-y-3 pointer-events-none'"
                                  :aria-hidden="i === {{ $k }} ? 'false' : 'true'">
-                                <h2 class="feat-title font-serif-editorial text-4xl sm:text-6xl font-medium tracking-wide text-white leading-tight drop-shadow-md">
+                                <h2 class="feat-title font-serif-editorial text-white drop-shadow-md">
                                     {{ $s['l1'] }}
                                     <span class="block">{{ $s['l2'] }}</span>
                                 </h2>
-                                <p class="feat-text mt-3 sm:mt-4 text-[15px] sm:text-xl text-[#f4f1ea]/95 tracking-wide leading-relaxed max-w-2xl mx-auto drop-shadow">{{ $s['text'] }}</p>
+                                <p class="feat-text mt-3 sm:mt-4 text-[#f4f1ea]/95 max-w-2xl mx-auto drop-shadow">{{ $s['text'] }}</p>
                                 <a href="{{ $s['href'] }}" :tabindex="i === {{ $k }} ? 0 : -1" class="aura-link">{{ $s['cta'] }}</a>
                             </div>
                         @endforeach
@@ -642,10 +757,10 @@
             <div class="run-text">
                 <div class="run-scrim"></div>
                 <div class="relative text-center px-5 pt-10 pb-12 sm:pb-16 max-w-4xl mx-auto">
-                    <h2 data-rv="soft" data-o="0" class="lunch-title font-serif-editorial text-5xl sm:text-7xl font-medium tracking-wide text-white drop-shadow-md leading-tight">
+                    <h2 data-rv="soft" data-o="0" class="lunch-title font-serif-editorial text-white drop-shadow-md">
                         Business Lunch
                     </h2>
-                    <p data-rv="soft" data-o="1" class="lunch-text mt-4 sm:mt-5 text-base sm:text-2xl text-[#f4f1ea]/95 tracking-wide leading-relaxed drop-shadow">
+                    <p data-rv="soft" data-o="1" class="lunch-text mt-4 sm:mt-5 text-[#f4f1ea]/95 drop-shadow">
                         Choose a Set Menu, local or Western, or order freely from the à la carte.
                         <span class="block mt-1">Quick enough for a meeting, complete enough to close on.</span>
                     </p>
@@ -695,7 +810,7 @@
         @endphp
 
         <div data-rv="soft" data-o="0" class="cel-head-wrap w-full text-center px-5">
-            <h2 class="cel-heading font-serif-editorial text-4xl sm:text-6xl font-medium text-white drop-shadow">
+            <h2 class="cel-heading font-serif-editorial text-white drop-shadow">
                 Celebrate at AURA
             </h2>
         </div>
@@ -738,21 +853,21 @@
                              :class="i === {{ $k }} ? 'opacity-100' : 'opacity-0 pointer-events-none'"
                              :aria-hidden="i === {{ $k }} ? 'false' : 'true'">
 
-                            <p class="text-[11px] sm:text-sm font-medium uppercase tracking-[0.35em] text-white/70">{{ $s['title'] }}</p>
+                            <p class="text-[11px] sm:text-sm font-medium uppercase tracking-[0.3em] text-white/70">{{ $s['title'] }}</p>
 
-                            <h3 class="cel-title mt-6 sm:mt-8 font-serif-editorial text-4xl sm:text-6xl lg:text-7xl font-normal leading-[1.08] text-white drop-shadow">
+                            <h3 class="cel-title mt-6 sm:mt-8 font-serif-editorial font-normal text-white drop-shadow">
                                 {{ $s['l1'] }}
                             </h3>
 
-                            <p class="cel-text mt-6 sm:mt-8 text-base sm:text-xl text-[#f4f1ea]/90 leading-relaxed">{{ $s['l2'] }}</p>
+                            <p class="cel-text mt-6 sm:mt-8 text-[#f4f1ea]/90 leading-relaxed">{{ $s['l2'] }}</p>
 
                             <div class="cel-actions mt-10 sm:mt-12 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-6 w-full sm:w-auto">
                                 <a href="{{ $s['a_href'] }}" :tabindex="i === {{ $k }} ? 0 : -1"
-                                   class="cel-link aura-btn aura-btn--pink px-8 py-3.5 rounded-full bg-[#f4fff9] text-[#0f261e] text-center text-sm sm:text-base font-medium tracking-wide">
+                                   class="cel-link aura-btn aura-btn--pink text-center">
                                     {{ $s['a'] }}
                                 </a>
                                 <a href="{{ $s['b_href'] }}" :tabindex="i === {{ $k }} ? 0 : -1"
-                                   class="cel-main aura-btn aura-btn--green px-8 py-3.5 rounded-full border border-white/80 bg-black/25 text-white text-center text-sm sm:text-base font-medium tracking-wide">
+                                   class="cel-main aura-btn aura-btn--green text-center">
                                     {{ $s['b'] }}
                                 </a>
                             </div>
@@ -774,8 +889,6 @@
 
         <!-- ============================================
              7. LOCATION + CTA
-             Image is sticky for the whole section. The info card, then the CTA,
-             scroll UP over it. CTA sits inside the section and touches the footer.
              ============================================= -->
         <section class="aura-location-section" id="auraLocation">
 
@@ -787,7 +900,7 @@
             </div>
 
             <div class="aura-location-content">
-                <div data-rv="soft" data-o="0" class="aura-location-info-card bg-[#EFEEE2] text-[#38413c] rounded-sm px-4 py-5 sm:px-7 sm:py-7 lg:px-9 lg:py-8 flex flex-col md:flex-row md:items-center gap-6 md:gap-8">
+                <div data-rv="soft" data-o="0" class="aura-location-info-card bg-[#EFEEE2] text-[#38413c] rounded-sm p-5 sm:p-7 lg:p-8 flex flex-col md:flex-row md:items-center gap-6 md:gap-8">
 
                     <div class="loc-rating flex flex-wrap items-center gap-x-5 gap-y-4 md:shrink-0 border-b md:border-b-0 border-[#d3d3c6] pb-5 md:pb-0">
                         <img src="https://pub-1389709b92454c23abb16833e6472e50.r2.dev/aura/Hero/tripadvisor-travelers-choice-2026.svg"
@@ -809,12 +922,12 @@
 
                     <div class="hidden md:block self-stretch w-px bg-[#d3d3c6]"></div>
 
-                    <div class="loc-details flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-5">
+                    <div class="loc-details flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[auto_auto_auto] lg:justify-between gap-x-7 gap-y-5">
                         <div data-rv="soft" data-o="1" class="border-t border-[#cfcfc2] pt-3">
                             <div class="text-[11px] sm:text-xs tracking-[0.16em] uppercase text-[#5f6761] font-semibold">Address</div>
                             <p class="mt-2 text-[14px] sm:text-[15px] text-[#38413c] leading-relaxed">14 St 308, Tonle Bassac<span class="block">Chamkar Mon, Phnom Penh</span></p>
                             <a href="https://maps.app.goo.gl/NYRN24Ri7BGRSwZ6A" target="_blank" rel="noopener noreferrer"
-                               class="mt-3 hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#0b3b2d] hover:bg-[#10503c] text-white text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg active:scale-95">Get directions</a>
+                               class="mt-3 hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#0b3b2d] hover:bg-[#10503c] text-white text-sm font-medium transition-colors duration-300 active:scale-95">Get directions</a>
                         </div>
                         <div data-rv="soft" data-o="2" class="border-t border-[#cfcfc2] pt-3">
                             <div class="text-[11px] sm:text-xs tracking-[0.16em] uppercase text-[#5f6761] font-semibold">Hours</div>
@@ -836,15 +949,15 @@
             <!-- CTA: inside the section so it scrolls up over the sticky image, then touches the footer -->
             <div class="aura-footer-cta fx-cta text-center">
                 <div class="fx-mask">
-                    <h2 data-rv="soft" data-o="0" class="font-serif-editorial text-[2rem] sm:text-[2.8rem] lg:text-[3.25rem] leading-tight font-medium text-white text-center drop-shadow-lg">
+                    <h2 data-rv="soft" data-o="0" class="font-serif-editorial font-medium text-white text-center drop-shadow-lg">
                         Plan Your<br class="sm:hidden"> AURA Experience
                     </h2>
                 </div>
                 <div data-rv="line" data-o="1" class="w-16 h-[2px] bg-[#a9d5bd] mt-3 mx-auto"></div>
                 <div data-rv="soft" data-o="2" class="cta-grid">
-                    <a href="{{ route('reservation') }}" class="cta-main aura-btn aura-btn--pink min-w-[190px] rounded-full bg-[#f4fff9] text-[#072a1f] text-center text-sm sm:text-base font-semibold shadow-xl py-3.5 px-8">Book a table</a>
-                    <a href="https://wa.me/85598663389" target="_blank" rel="noopener noreferrer" class="aura-btn aura-btn--green min-w-[155px] inline-flex items-center justify-center gap-2 rounded-full border border-white/80 bg-[#082f24]/45 backdrop-blur-sm text-sm sm:text-base font-semibold text-white py-3.5 px-6 shadow-lg"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a>
-                    <a href="https://t.me/auraphnompenh" target="_blank" rel="noopener noreferrer" class="aura-btn aura-btn--green min-w-[155px] inline-flex items-center justify-center gap-2 rounded-full border border-white/80 bg-[#082f24]/45 backdrop-blur-sm text-sm sm:text-base font-semibold text-white py-3.5 px-6 shadow-lg"><i class="fa-brands fa-telegram"></i><span>Telegram</span></a>
+                    <a href="{{ route('reservation') }}" class="cta-main aura-btn aura-btn--pink text-center">Book a table</a>
+                    <a href="https://wa.me/85598663389" target="_blank" rel="noopener noreferrer" class="aura-btn aura-btn--green"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a>
+                    <a href="https://t.me/auraphnompenh" target="_blank" rel="noopener noreferrer" class="aura-btn aura-btn--green"><i class="fa-brands fa-telegram"></i><span>Telegram</span></a>
                 </div>
             </div>
         </section>
@@ -1022,12 +1135,29 @@
         root.style.setProperty('--cta-h', ctaH + 'px');
         document.documentElement.style.setProperty('--header-h', headerH + 'px');
         document.documentElement.style.setProperty('--cta-h', ctaH + 'px');
-        document.documentElement.style.setProperty('--footer-h', (footer ? Math.ceil(footer.getBoundingClientRect().height) : 0) + 'px');
 
+        // 1) size the footer first, so CTA + footer fill exactly one screen under the header
         if (footer) {
-            footer.style.setProperty('min-height', 'max(0px, calc(100dvh - ' + headerH + 'px - ' + ctaH + 'px))', 'important');
+            var base = '100dvh - ' + headerH + 'px - ' + ctaH + 'px';
+            footer.style.setProperty('min-height', 'max(0px, calc(' + base + '))', 'important');
             footer.style.boxSizing = 'border-box';
+
+            // 2) Measure the REAL geometry instead of trusting the formula: where would the CTA top
+            //    sit when the page is scrolled to the very end? Any distance below the header
+            //    bottom is the gap, so add exactly that much height to the footer.
+            if (cta) {
+                var docEl = document.documentElement;
+                var ctaAbsTop = cta.getBoundingClientRect().top + (window.pageYOffset || 0);
+                var maxScroll = Math.max(0, docEl.scrollHeight - window.innerHeight);
+                var gap = Math.ceil(ctaAbsTop - maxScroll - headerH);
+                if (gap > 0) {
+                    var footerNow = Math.ceil(footer.getBoundingClientRect().height);
+                    footer.style.setProperty('min-height', (footerNow + gap) + 'px', 'important');
+                }
+            }
         }
+        // 3) then measure the footer for the spacer under the location section
+        document.documentElement.style.setProperty('--footer-h', (footer ? Math.ceil(footer.getBoundingClientRect().height) : 0) + 'px');
     }
     fitEnd();
 
@@ -1044,6 +1174,7 @@
         var endCta = root.querySelector('.fx-cta');
         if (endFooter) endRO.observe(endFooter);
         if (endCta) endRO.observe(endCta);
+        endRO.observe(document.body);
         cleanups.push(function () { endRO.disconnect(); });
     }
 

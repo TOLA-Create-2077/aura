@@ -1,7 +1,7 @@
 @php
     $hasHero = request()->is('/') || request()->is('events') || request()->is('private-events');
 
-    // path => label (Home removed per request)
+    // path => label
     $links = [
         'about'   => 'Our Story',
         'menu'    => 'Menu',
@@ -14,10 +14,23 @@
 @endphp
 
 <!-- HEADER / NAVIGATION -->
-<header x-data="{ open: false, scrolled: false }"
-        x-init="scrolled = (window.pageYOffset > 30)"
-        @scroll.window.passive="scrolled = (window.pageYOffset > 30)"
-        class="{{ $hasHero ? 'fixed' : 'sticky' }} top-0 left-0 w-full z-[100] px-4 lg:px-8 xl:px-12 py-4 lg:py-5 transition-colors duration-500">
+<header x-data="{
+            open: false,
+            scrolled: false,
+            check() {
+                const h = this.$el.offsetHeight;
+                const hero = document.querySelector('.stick-hero');
+                if (hero) {
+                    this.scrolled = hero.getBoundingClientRect().bottom <= h + 2;
+                } else {
+                    this.scrolled = window.pageYOffset > 30;
+                }
+            }
+        }"
+        x-init="check()"
+        @scroll.window.passive="check()"
+        @resize.window="check()"
+        class="{{ $hasHero ? 'fixed' : 'sticky' }} top-0 left-0 w-full z-[100] px-4 sm:px-6 lg:px-8 xl:px-12 pt-4 pb-4 lg:pt-5 lg:pb-5 transition-colors duration-500">
 
     {{-- Background layers --}}
     <div class="absolute inset-0 -z-10 pointer-events-none" aria-hidden="true">
@@ -33,37 +46,36 @@
              :class="scrolled ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'"></div>
     </div>
 
-    <div class="max-w-[90rem] mx-auto grid grid-cols-2 md:grid-cols-12 items-center gap-4">
-
+    <div class="max-w-[96rem] mx-auto grid grid-cols-2 md:grid-cols-12 items-center gap-4">
+        
         <!-- Left: Logo -->
-        <div class="md:col-span-2 flex items-center shrink-0">
+        <div class="md:col-span-3 flex items-center justify-start shrink-0">
             <a href="{{ url('/') }}" class="flex items-center group">
                 <img src="{{ asset('images/logo.png') }}"
                      alt="AURA Logo"
-                     :class="scrolled ? 'scale-90' : 'scale-100'"
-                     class="h-8 sm:h-9 w-auto object-contain origin-left transition-transform duration-500 ease-out group-hover:scale-105">
+                     :class="scrolled ? 'scale-95' : 'scale-100'"
+                     class="h-7 sm:h-8 lg:h-9 w-auto object-contain origin-left transition-transform duration-500 ease-out group-hover:scale-105">
             </a>
         </div>
 
         <!-- Center: Desktop Navigation Menu -->
-        <nav class="hidden md:flex md:col-span-8 items-center justify-center space-x-4 lg:space-x-6 xl:space-x-8 text-[15px] lg:text-base font-normal tracking-wide whitespace-nowrap">
+        <nav class="hidden md:flex md:col-span-6 items-center justify-center space-x-5 lg:space-x-7 xl:space-x-9 text-[14px] lg:text-[15px] font-normal tracking-wide whitespace-nowrap leading-none">
             @foreach($links as $path => $label)
                 <a href="{{ url($path) }}"
-                   class="relative py-2 transition-all duration-300 {{ $isActive($path) ? 'text-white font-semibold scale-105' : 'text-[#f4f1ea]/75 hover:text-white hover:scale-105' }}">
+                   class="relative flex items-center py-1.5 transition-all duration-300 leading-none {{ $isActive($path) ? 'text-white font-semibold scale-105' : 'text-[#f4f1ea]/80 hover:text-white hover:scale-105' }}">
                     {{ $label }}
-                    {{-- White line removed, keeping only the text pop --}}
                 </a>
             @endforeach
         </nav>
 
-        <!-- Right: Reservations Pill Button + Mobile Hamburger -->
-        <div class="md:col-span-2 flex items-center justify-end gap-3 shrink-0">
+        <!-- Right: Reservations Pill Button + Mobile Hamburger (ថែមកម្ពស់លើក្រោម) -->
+        <div class="md:col-span-3 flex items-center justify-end gap-3 shrink-0">
             <a href="{{ url('/reservation') }}"
-               class="hidden md:inline-flex items-center justify-center px-6 py-2.5 rounded-full text-[14px] lg:text-[15px] font-medium tracking-wide transition-all duration-300 shadow-sm whitespace-nowrap {{ request()->is('reservation') ? 'bg-white text-[#0f261e] ring-2 ring-white/40' : 'bg-[#f4f1ea] hover:bg-white text-[#14241e] hover:-translate-y-0.5 hover:shadow-md' }}">
+               class="hidden md:inline-flex items-center justify-center px-4 lg:px-5 py-3 rounded-full text-[13px] lg:text-[14px] font-medium tracking-tight whitespace-nowrap leading-none transition-all duration-300 shadow-sm {{ request()->is('reservation') ? 'bg-white text-[#0f261e] ring-2 ring-white/40' : 'bg-[#f4f1ea] hover:bg-white text-[#14241e] hover:-translate-y-0.5 hover:shadow-md' }}">
                 Reservations
             </a>
 
-            <!-- Mobile Menu Button (Thin, elegant, glass styled) -->
+            <!-- Mobile Menu Button -->
             <button @click="open = true"
                     aria-label="Open menu"
                     class="md:hidden group flex flex-col justify-center items-end gap-[5px] p-2 -mr-2 focus:outline-none">
@@ -86,8 +98,8 @@
          style="height: 100dvh; width: 100vw; display: none;"
          x-cloak>
 
-        <!-- Mobile Menu Header (Fixed Close Button) -->
-        <div class="flex items-center justify-between px-6 py-5 border-b border-white/10">
+        <!-- Mobile Menu Header (Close Button) -->
+        <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
             <a href="{{ url('/') }}" @click="open = false" class="flex items-center">
                 <img src="{{ asset('images/logo.png') }}" alt="AURA Logo" class="h-8 w-auto object-contain">
             </a>
@@ -98,10 +110,9 @@
             </button>
         </div>
 
-        <!-- Mobile Menu Links (Staggered Animation) -->
-        <div class="flex flex-col items-stretch justify-start text-[19px] font-normal px-6 overflow-y-auto flex-1 py-4"
-             x-data="{ init() { this.$nextTick(() => { this.$el.querySelectorAll('a').forEach((el, i) => { el.style.opacity = '0'; el.style.transform = 'translateY(10px)'; setTimeout(() => { el.style.transition = 'all 0.5s cubic-bezier(0.22,1,0.36,1)'; el.style.opacity = '1'; el.style.transform = 'translateY(0)'; }, 100 + (i * 50))); }); }); } }"
-             x-show="open">
+        <!-- Mobile Menu Links -->
+        <div class="flex flex-col items-stretch justify-start text-[18px] font-normal px-6 overflow-y-auto flex-1 py-4"
+             x-effect="if (open) { $nextTick(() => { $el.querySelectorAll('a').forEach((a, i) => { a.style.transition = 'none'; a.style.opacity = '0'; a.style.transform = 'translateY(10px)'; setTimeout(() => { a.style.transition = 'all 0.5s cubic-bezier(0.22,1,0.36,1)'; a.style.opacity = '1'; a.style.transform = 'translateY(0)'; }, 100 + i * 50); }); }); }">
             @foreach($links as $path => $label)
                 <a href="{{ url($path) }}" @click="open = false"
                    class="flex items-center justify-between w-full py-4 transition-colors border-b border-white/5 last:border-0 {{ $isActive($path) ? 'text-white font-semibold' : 'text-[#f4f1ea]/70 hover:text-white' }}">
@@ -112,9 +123,9 @@
         </div>
 
         <!-- Mobile CTA & Footer -->
-        <div class="px-6 py-8 border-t border-white/10 space-y-6 bg-black/20">
+        <div class="px-6 py-6 border-t border-white/10 space-y-5 bg-black/20">
             <a href="{{ url('/reservation') }}" @click="open = false"
-               class="block w-full text-center py-3.5 rounded-full bg-[#f4f1ea] hover:bg-white text-[#14241e] text-[17px] font-semibold tracking-wide transition-all duration-300 hover:-translate-y-0.5 shadow-md hover:shadow-lg">
+               class="block w-full text-center py-3.5 rounded-full bg-[#f4f1ea] hover:bg-white text-[#14241e] text-[15px] font-semibold tracking-tight transition-all duration-300 hover:-translate-y-0.5 shadow-md hover:shadow-lg">
                 Reservations
             </a>
             <p class="text-center text-xs tracking-wider text-[#f4f1ea]/40 uppercase">&copy; 2026 AURA Phnom Penh. All rights reserved.</p>
