@@ -47,7 +47,7 @@
     </div>
 
     <div class="max-w-[96rem] mx-auto grid grid-cols-2 md:grid-cols-12 items-center gap-4">
-        
+
         <!-- Left: Logo -->
         <div class="md:col-span-3 flex items-center justify-start shrink-0">
             <a href="{{ url('/') }}" class="flex items-center group">
@@ -71,7 +71,7 @@
         <!-- Right: Reservations Pill Button + Mobile Hamburger (ថែមកម្ពស់លើក្រោម) -->
         <div class="md:col-span-3 flex items-center justify-end gap-3 shrink-0">
             <a href="{{ url('/reservation') }}"
-               class="hidden md:inline-flex items-center justify-center px-4 lg:px-5 py-3 rounded-full text-[13px] lg:text-[14px] font-medium tracking-tight whitespace-nowrap leading-none transition-all duration-300 shadow-sm {{ request()->is('reservation') ? 'bg-white text-[#0f261e] ring-2 ring-white/40' : 'bg-[#f4f1ea] hover:bg-white text-[#14241e] hover:-translate-y-0.5 hover:shadow-md' }}">
+               class="hidden md:inline-flex items-center justify-center px-4 lg:px-5 py-3 rounded-full text-[13px] lg:text-[14px] font-medium tracking-tight whitespace-nowrap leading-none shadow-sm hover:bg-[#1f4d3a] hover:text-white {{ request()->is('reservation') ? 'bg-white text-[#0f261e] ring-2 ring-white/40' : 'bg-[#f4f1ea] text-[#14241e]' }}">
                 Reservations
             </a>
 
@@ -79,9 +79,9 @@
             <button @click="open = true"
                     aria-label="Open menu"
                     class="md:hidden group flex flex-col justify-center items-end gap-[5px] p-2 -mr-2 focus:outline-none">
-                <span class="block w-6 h-[1px] bg-white/90 rounded-full transition-all duration-300 group-hover:w-7"></span>
-                <span class="block w-5 h-[1px] bg-white/90 rounded-full transition-all duration-300 group-hover:w-7"></span>
-                <span class="block w-7 h-[1px] bg-white/90 rounded-full transition-all duration-300 group-hover:w-5"></span>
+                <span class="block w-6 h-[1px] bg-white/90 rounded-full group-hover:bg-emerald-400"></span>
+                <span class="block w-5 h-[1px] bg-white/90 rounded-full group-hover:bg-emerald-400"></span>
+                <span class="block w-7 h-[1px] bg-white/90 rounded-full group-hover:bg-emerald-400"></span>
             </button>
         </div>
     </div>
@@ -105,7 +105,7 @@
             </a>
             <button @click="open = false"
                     aria-label="Close menu"
-                    class="relative z-[1000] flex items-center justify-center w-10 h-10 rounded-full bg-white/5 border border-white/10 text-white focus:outline-none transition-all duration-300 hover:bg-white/10 hover:rotate-90 active:scale-90">
+                    class="relative z-[1000] flex items-center justify-center w-10 h-10 rounded-full bg-white/5 border border-white/10 text-white focus:outline-none hover:bg-[#1f4d3a]">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
         </div>
@@ -125,7 +125,7 @@
         <!-- Mobile CTA & Footer -->
         <div class="px-6 py-6 border-t border-white/10 space-y-5 bg-black/20">
             <a href="{{ url('/reservation') }}" @click="open = false"
-               class="block w-full text-center py-3.5 rounded-full bg-[#f4f1ea] hover:bg-white text-[#14241e] text-[15px] font-semibold tracking-tight transition-all duration-300 hover:-translate-y-0.5 shadow-md hover:shadow-lg">
+               class="block w-full text-center py-3.5 rounded-full bg-[#f4f1ea] text-[#14241e] text-[15px] font-semibold tracking-tight shadow-md hover:bg-[#1f4d3a] hover:text-white">
                 Reservations
             </a>
             <p class="text-center text-xs tracking-wider text-[#f4f1ea]/40 uppercase">&copy; 2026 AURA Phnom Penh. All rights reserved.</p>
